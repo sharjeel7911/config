@@ -6,6 +6,7 @@
 // Input device configuration.
 // Find the full list of options on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Input
+spawn-at-startup "swayidle" "-w" "timeout" "900" "systemctl suspend"
 input {
     keyboard {
         xkb {
@@ -111,7 +112,7 @@ input {
 // https://niri-wm.github.io/niri/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 4
+    gaps 0
     background-color "#000000"
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -138,7 +139,7 @@ layout {
     // preset-window-heights { }
 
     // You can change the default width of the new windows.
-    default-column-width { proportion 0.25; }
+    default-column-width { proportion 1.0; }
     // If you leave the brackets empty, the windows themselves will decide their initial width.
     // default-column-width {}
 
@@ -311,15 +312,19 @@ animations {
 // Work around WezTerm's initial configure bug
 // by setting an empty default-column-width.
 window-rule {
-    // This regular expression is intentionally made as specific as possible,
-    // since this is the default config, and we want no false positives.
-    // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width {}
+}
+
+window-rule {
     match app-id="kitty"
     draw-border-with-background false
     geometry-corner-radius 0
+    focus-ring {
+        off
+    }
 }
+
 
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule {
@@ -369,6 +374,7 @@ binds {
     Alt+V { spawn "code"; }
     Alt+F { spawn "nautilus"; }
     Alt+T { spawn "gnome-text-editor"; }
+    Alt+H {spawn "/home/shar/.local/bin/helium";}
     Alt+C { spawn-sh "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"; }
     Mod+O repeat=false { toggle-overview; }
     Ctrl+Alt+C { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }

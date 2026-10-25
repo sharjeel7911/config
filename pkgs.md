@@ -17,3 +17,7 @@ alacritty
 wezterm
 
 artcraft
+
+clavirio
+tukai
+couik
