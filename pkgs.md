@@ -1,3 +1,9 @@
+## dump
+- wireshark
+- zenmap
+- nmap
+- openssl
+
 leaf 
 sucher
 bookrat
@@ -20,4 +26,6 @@ artcraft
 
 clavirio
 tukai
-couik
+vimhjkl
+vimdojo
+
