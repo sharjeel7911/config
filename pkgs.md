@@ -3,6 +3,7 @@
 - zenmap
 - nmap
 - openssl
+- john the ripper
 
 leaf 
 sucher
@@ -29,3 +30,8 @@ tukai
 vimhjkl
 vimdojo
 
+obsidian
+vaultite
+
+surge
+deckrun
